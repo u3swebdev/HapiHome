@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="porcelain">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HapiTanent | Multi-Property Owner-Tenant ERP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 30L32 16l16 14v18a2 2 0 0 1-2 2H37V37H27v13h-9a2 2 0 0 1-2-2V30z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root, [data-theme="porcelain"] {
+      --bg-canvas: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-sidebar: #0f172a;
+      --sidebar-text: #cbd5e1;
+      --sidebar-active-bg: rgba(59, 130, 246, 0.22);
+      --sidebar-active-text: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent-primary: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      --wa-bg: #16a34a;
+      --wa-hover: #15803d;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 10px 24px -4px rgba(37, 99, 235, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="midnight"] {
+      --bg-canvas: #090d16;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --bg-sidebar: #060911;
+      --sidebar-text: #94a3b8;
+      --sidebar-active-bg: rgba(59, 130, 246, 0.24);
+      --sidebar-active-text: #60a5fa;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+      --accent-primary: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --wa-bg: #16a34a;
+      --wa-hover: #22c55e;
+      --success-bg: rgba(22, 101, 52, 0.35);
+      --success-text: #86efac;
+      --warn-bg: rgba(146, 64, 14, 0.35);
+      --warn-text: #fde68a;
+      --danger-bg: rgba(153, 27, 27, 0.35);
+      --danger-text: #fca5a5;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 10px 26px rgba(59, 130, 246, 0.25);
+    }
+
+    [data-theme="indigo"] {
+      --bg-canvas: #f5f3ff;
+      --bg-surface: #ffffff;
+      --bg-elevated: #faf8ff;
+      --bg-sidebar: #1e1b4b;
+      --sidebar-text: #c7d2fe;
+      --sidebar-active-bg: rgba(129, 140, 248, 0.24);
+      --sidebar-active-text: #ffffff;
+      --text-primary: #1e1b4b;
+      --text-secondary: #3730a3;
+      --text-muted: #6366f1;
+      --border-color: #e0e7ff;
+      --border-strong: #c7d2fe;
+      --accent-primary: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      --wa-bg: #16a34a;
+      --wa-hover: #15803d;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow-xs: 0 1px 2px rgba(30, 27, 75, 0.05);
+      --shadow-md: 0 4px 14px -2px rgba(79, 70, 229, 0.1);
+      --shadow-hover: 0 10px 24px -4px rgba(79, 70, 229, 0.18);
+    }
+
+    [data-theme="emerald"] {
+      --bg-canvas: #f2f7f5;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fbfa;
+      --bg-sidebar: #064e3b;
+      --sidebar-text: #a7f3d0;
+      --sidebar-active-bg: rgba(16, 185, 129, 0.24);
+      --sidebar-active-text: #ffffff;
+      --text-primary: #064e3b;
+      --text-secondary: #047857;
+      --text-muted: #374151;
+      --border-color: #d1fae5;
+      --border-strong: #a7f3d0;
+      --accent-primary: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-gradient: linear-gradient(135deg, #059669 0%, #065f46 100%);
+      --wa-bg: #16a34a;
+      --wa-hover: #15803d;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow-xs: 0 1px 2px rgba(6, 78, 59, 0.05);
+      --shadow-md: 0 4px 14px -2px rgba(5, 150, 105, 0.1);
+      --shadow-hover: 0 10px 24px -4px rgba(5, 150, 105, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell { display: flex; flex: 1; width: 100%; min-width: 0; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-sidebar);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 18px 12px;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 4px 8px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 10px;
+    }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--accent-gradient); color: #ffffff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sidebar-brand h1 { color: #ffffff; font-size: 1.06rem; font-weight: 700; line-height: 1.2; }
+    .sidebar-brand span { font-size: 0.72rem; color: var(--sidebar-text); opacity: 0.82; display: block; }
+
+    .nav-section-label {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--sidebar-text); opacity: 0.55; padding: 11px 10px 4px;
+    }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: var(--radius-md); border: none;
+      background: transparent; color: var(--sidebar-text);
+      font-size: 0.83rem; font-weight: 500; text-align: left; cursor: pointer;
+      margin-bottom: 2px; transition: all 0.15s ease;
+    }
+    .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.8; }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; transform: translateX(2px); }
+    .nav-item.active {
+      background: var(--sidebar-active-bg); color: var(--sidebar-active-text);
+      font-weight: 700; box-shadow: inset 3px 0 0 var(--accent-primary);
+    }
+    .nav-item.active svg { opacity: 1; color: #ffffff; }
+    .nav-item.role-hidden { display: none !important; }
+
+    /* Main Stage */
+    .main-stage { flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; overflow-x: hidden; }
+
+    .topbar {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mobile-menu-btn { display: none; }
+    .page-heading h2 { font-size: 1.06rem; font-weight: 700; color: var(--text-primary); }
+    .page-heading p { font-size: 0.76rem; color: var(--text-muted); }
+
+    .topbar-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+
+    .pill-select-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); padding: 3px 10px;
+    }
+    .pill-select-wrap span { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .pill-select {
+      border: none; background: transparent; color: var(--text-primary);
+      font-size: 0.8rem; font-weight: 700; min-height: 28px; padding: 2px; cursor: pointer;
+    }
+    .pill-select:focus { outline: none; box-shadow: none; }
+
+    .content-container { padding: 20px 24px; width: 100%; max-width: 1380px; margin: 0 auto; }
+
+    @media (max-width: 1024px) {
+      .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 45; transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 12px 16px; }
+      .content-container { padding: 16px; }
+    }
+
+    /* Interactive KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 16px 18px; box-shadow: var(--shadow-xs);
+      position: relative; overflow: hidden; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-primary);
+    }
+    .kpi-card:active { transform: translateY(0); }
+    .kpi-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--accent-primary);
+    }
+    .kpi-card.kpi-warn::before { background: #d97706; }
+    .kpi-card.kpi-success::before { background: #16a34a; }
+    .kpi-top-row { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-arrow { font-size: 0.78rem; color: var(--accent-primary); font-weight: 700; }
+    .kpi-value { font-size: 1.65rem; font-weight: 800; margin-top: 4px; color: var(--text-primary); }
+    .kpi-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Interactive Entity Cards Grid (for Properties, Units, Tenancies, Vacancies) */
+    .entity-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .entity-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .entity-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-primary);
+    }
+    .entity-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .entity-card-title { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
+    .entity-card-meta { font-size: 0.77rem; color: var(--text-muted); }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 13px; border-radius: var(--radius-md); border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-primary); font-weight: 600; font-size: 0.83rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; text-decoration: none; min-height: 36px; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent-primary); background: var(--bg-elevated); }
+    .btn-primary { background: var(--accent-gradient); color: #ffffff; border: none; box-shadow: var(--shadow-xs); }
+    .btn-primary:hover { opacity: 0.94; color: #ffffff; }
+    .btn-wa { background: var(--wa-bg); color: #ffffff; border: none; }
+    .btn-wa:hover { background: var(--wa-hover); color: #ffffff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.75rem; min-height: 29px; }
+
+    /* Workspace */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .workspace-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: 20px; align-items: start;
+    }
+    @media (max-width: 960px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); min-width: 0;
+    }
+    .card-header-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .card { padding: 16px; } }
+    .full-span { grid-column: 1 / -1; }
+
+    label { display: block; font-size: 0.79rem; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
+    input[type="text"], input[type="number"], input[type="tel"], input[type="date"], input[type="month"], input[type="datetime-local"], input[type="file"], textarea, select {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text-primary); font-size: 0.88rem; min-height: 40px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .checkbox-box {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); padding: 12px 14px;
+    }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+    .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent-primary); flex-shrink: 0; }
+
+    .ledger-callout {
+      background: var(--accent-soft); border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.82rem;
+    }
+
+    .manager-drawer { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-strong); display: none; }
+    .manager-drawer.active { display: block; }
+
+    .repeater-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px;
+    }
+    .repeater-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700; color: var(--accent-primary); }
+
+    .action-cluster { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+    th { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); background: var(--bg-elevated); white-space: nowrap; }
+    tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    tbody tr:hover { background: var(--bg-elevated); }
+
+    @media (max-width: 680px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-md); margin-bottom: 12px; padding: 12px; }
+      td { border: none; padding: 5px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; text-align: right; }
+      td::before { content: attr(data-label); font-weight: 700; font-size: 0.73rem; color: var(--text-muted); text-transform: uppercase; text-align: left; flex-shrink: 0; }
+    }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-managed, .badge-paid { background: var(--success-bg); color: var(--success-text); }
+    .badge-self, .badge-pending { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-vacant { background: var(--accent-soft); color: var(--accent-primary); }
+    .badge-unpaid { background: var(--danger-bg); color: var(--danger-text); }
+
+    .empty-state {
+      text-align: center; padding: 34px 16px; color: var(--text-muted);
+      background: var(--bg-elevated); border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+    }
+
+    .alert-banner { padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.86rem; font-weight: 600; display: none; }
+    .alert-banner.show { display: block; }
+    .alert-success { background: var(--success-bg); color: var(--success-text); }
+    .alert-error { background: var(--danger-bg); color: var(--danger-text); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface); color: var(--text-primary);
+      border-radius: var(--radius-lg); max-width: 720px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 20px; border: 1px solid var(--border-strong);
+    }
+    .voucher-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; background: #ffffff; color: #0f172a; margin: 14px 0; }
+
+    footer {
+      background: var(--bg-surface); border-top: 1px solid var(--border-color);
+      padding: 14px 20px; text-align: center; font-size: 0.84rem; color: var(--text-secondary);
+    }
+    footer a { color: var(--accent-primary); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printModal, #printModal * { visibility: visible; }
+      #printModal { position: absolute; inset: 0; background: #ffffff; padding: 0; display: block !important; }
+      .no-print { display: none !important; }
+      .modal-card { border: none; max-width: 100%; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop no-print" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar no-print" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <h1>HapiTanent</h1>
+          <span>PropTech &amp; Rental ERP</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Portfolio &amp; Vacancies</div>
+      <button type="button" class="nav-item active" data-roles="LANDLORD,MANAGER" data-tab="tab-properties" data-title="Properties & Optional Manager" data-sub="Configure Flats, PGs, Commercial units & optional Manager RBAC">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+        Properties &amp; Manager
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER" data-tab="tab-units" data-title="Units, Floors & PG Beds" data-sub="Bulk floor, flat, shop, and 1–8 sharing PG bed matrix">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Units &amp; PG Beds
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER,TENANT" data-tab="tab-assets" data-title="Keys and Assets" data-sub="Track door keys, gate remotes, RFID cards, serial appliances & EV bays">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5"/></svg>
+        Keys and Assets
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER" data-tab="tab-leads" data-title="Vacancy Micro-Site & Lead CRM" data-sub="Public vacant units, prospect filters & inspection showing scheduler">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Vacancies &amp; Leads
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD" data-tab="tab-coowners" data-title="Co-Owner Splits & Bank" data-sub="100% ownership split validation, PANs, NRI TDS & UPI routing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Co-Owner Splits
+      </button>
+
+      <div class="nav-section-label">Leasing &amp; Billing</div>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER" data-tab="tab-tenancies" data-title="Tenancy, Renewals & DPDP KYC" data-sub="Multi-roommate leases, 1-click escalation renewal & 90-day auto-purge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Tenancy &amp; KYC
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER" data-tab="tab-meters" data-title="Sub-Meter Photo Readings" data-sub="Device-memory meter photo verification & DISCOM tariff splits">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Sub-Meter Photo
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER,TENANT" data-tab="tab-billing" data-title="Rent, Proration, Arrears & UPI" data-sub="Auto carry-forward of missed/partial rent, proration, 0%-fee UPI & HRA">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Rent, Arrears &amp; UPI
+      </button>
+
+      <div class="nav-section-label">Operations &amp; P&amp;L</div>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER,TENANT" data-tab="tab-maintenance" data-title="Maintenance & Deposit Settlement" data-sub="Vendor SLA dispatch, tenant repair credit & move-out settlement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Maintenance SLA
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD,MANAGER,TENANT" data-tab="tab-notices" data-title="24h Entry & Visitor Gate Logs" data-sub="Mandatory 24h inspection notices, outage alerts & PG guest/maid passes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+        Notices &amp; Gate Log
+      </button>
+      <button type="button" class="nav-item" data-roles="LANDLORD" data-tab="tab-pnl" data-title="Co-Owner P&L & Audit Trail" data-sub="Net yield per property, co-owner payout statements & immutable logs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Co-Owner P&amp;L &amp; Audit
+      </button>
+    </aside>
+
+    <div class="main-stage">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-sm mobile-menu-btn" onclick="toggleSidebar(true)">☰ Menu</button>
+          <div class="page-heading">
+            <h2 id="activePageTitle">Properties &amp; Optional Manager</h2>
+            <p id="activePageSub">Configure Flats, PGs, Commercial units &amp; optional Manager RBAC</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="pill-select-wrap">
+            <span>Portal Role:</span>
+            <select id="roleSelector" class="pill-select" aria-label="Switch Active Role Portal">
+              <option value="LANDLORD">Landlord (Owner)</option>
+              <option value="MANAGER">Manager (Field Mode)</option>
+              <option value="TENANT">Tenant (Zero-App Web)</option>
+            </select>
+          </div>
+          <div class="pill-select-wrap">
+            <span>Theme:</span>
+            <select id="themeSelector" class="pill-select" aria-label="Select Color Theme">
+              <option value="porcelain">Porcelain Light</option>
+              <option value="midnight">Midnight Dark</option>
+              <option value="indigo">Royal Indigo</option>
+              <option value="emerald">Emerald Estate</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-container no-print">
+        <div id="globalAlert" class="alert-banner"></div>
+
+        <!-- INTERACTIVE KPI CARDS (Click any card to jump to its module) -->
+        <section class="kpi-grid">
+          <div class="kpi-card" onclick="navigateToTab('tab-properties')" title="Click to manage Properties">
+            <div class="kpi-top-row"><span class="kpi-label">Active Properties</span><span class="kpi-arrow">Open →</span></div>
+            <div class="kpi-value" id="kpiProps">0</div>
+            <div class="kpi-sub">Click to view portfolio</div>
+          </div>
+          <div class="kpi-card kpi-success" onclick="navigateToTab('tab-leads')" title="Click to view Vacant Units & Leads">
+            <div class="kpi-top-row"><span class="kpi-label">Units / Vacant</span><span class="kpi-arrow">Leads →</span></div>
+            <div class="kpi-value" id="kpiUnits">0 / 0</div>
+            <div class="kpi-sub">Total capacity / Ready to let</div>
+          </div>
+          <div class="kpi-card" onclick="navigateToTab('tab-tenancies')" title="Click to manage Active Tenancies & KYC">
+            <div class="kpi-top-row"><span class="kpi-label">Active Tenancies</span><span class="kpi-arrow">Leases →</span></div>
+            <div class="kpi-value" id="kpiTenancies">0</div>
+            <div class="kpi-sub">DPDP KYC verified</div>
+          </div>
+          <div class="kpi-card kpi-warn" onclick="navigateToTab('tab-billing')" title="Click to collect Rent & Arrears">
+            <div class="kpi-top-row"><span class="kpi-label">Live Pending Dues</span><span class="kpi-arrow">Collect →</span></div>
+            <div class="kpi-value" id="kpiDues">₹0</div>
+            <div class="kpi-sub">Click to collect or send UPI</div>
+          </div>
+        </section>
+
+        <!-- TAB 1: PROPERTIES & OPTIONAL MANAGER -->
+        <section id="tab-properties" class="tab-panel active">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Register Property</h3></div>
+              <form id="propertyForm" class="form-grid">
+                <div><label for="property_code">Property Code *</label><input type="text" id="property_code" placeholder="PROP-BBSR-01" required /></div>
+                <div><label for="property_type_code">Category *</label><select id="property_type_code" required></select></div>
+                <div class="full-span"><label for="property_name">Building / Property Name *</label><input type="text" id="property_name" placeholder="Srikhetra Residency" required /></div>
+                <div class="full-span"><label for="address_line1">Street Address *</label><input type="text" id="address_line1" placeholder="Plot / Street / Locality" required /></div>
+                <div><label for="city">City *</label><input type="text" id="city" placeholder="Bhubaneswar" required /></div>
+                <div><label for="state">State *</label><input type="text" id="state" placeholder="Odisha" required /></div>
+                <div><label for="pincode">PIN Code *</label><input type="text" id="pincode" placeholder="752054" required /></div>
+                <div><label for="carpet_area_sqft">Carpet Area (Sq.Ft)</label><input type="number" step="0.01" id="carpet_area_sqft" placeholder="1450" /></div>
+
+                <div class="full-span checkbox-box">
+                  <label class="checkbox-row" for="has_manager">
+                    <input type="checkbox" id="has_manager" />
+                    <div>
+                      <strong>Assign a Property Manager / Caretaker</strong>
+                      <div style="font-size:0.76rem;color:var(--text-muted);font-weight:400;">Leave unchecked if self-managed directly by Owner.</div>
+                    </div>
+                  </label>
+                  <div class="manager-drawer" id="managerDrawer">
+                    <div class="form-grid">
+                      <div class="full-span">
+                        <label for="manager_mode">Assignment Mode</label>
+                        <select id="manager_mode">
+                          <option value="EXISTING">Select Existing Manager</option>
+                          <option value="NEW">Onboard New Manager / Caretaker</option>
+                        </select>
+                      </div>
+                      <div class="full-span" id="existingMgrWrap"><label for="manager_user_id">Assigned Manager *</label><select id="manager_user_id"></select></div>
+                      <div id="newMgrNameWrap" style="display:none;"><label for="new_manager_name">Manager Name *</label><input type="text" id="new_manager_name" /></div>
+                      <div id="newMgrPhoneWrap" style="display:none;"><label for="new_manager_phone">Manager WhatsApp *</label><input type="tel" id="new_manager_phone" /></div>
+                      <div class="full-span">
+                        <label>Delegated RBAC Permissions</label>
+                        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:0.8rem;">
+                          <label><input type="checkbox" id="perm_kyc" checked /> Verify KYC</label>
+                          <label><input type="checkbox" id="perm_vendors" checked /> Assign Vendors</label>
+                          <label><input type="checkbox" id="perm_cash" /> Log Cash (Owner Ack)</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Save Property</button></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Interactive Property Cards (Click Card for Details)</h3></div>
+              <div id="propertyListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: BULK UNITS & PG BEDS -->
+        <section id="tab-units" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Bulk Unit / PG Bed Generator</h3></div>
+              <form id="unitBulkForm" class="form-grid">
+                <div class="full-span"><label for="unit_property_id">Property *</label><select id="unit_property_id" required></select></div>
+                <div><label for="floor_label">Floor / Wing *</label><input type="text" id="floor_label" placeholder="1st Floor" required /></div>
+                <div><label for="unit_type_code">Unit / Bed Type *</label><select id="unit_type_code" required></select></div>
+                <div><label for="unit_prefix">Prefix *</label><input type="text" id="unit_prefix" placeholder="Flat-1 / Room-1" required /></div>
+                <div><label for="start_number">Start No. *</label><input type="number" id="start_number" value="1" min="1" required /></div>
+                <div><label for="count">Count *</label><input type="number" id="count" value="1" min="1" max="100" required /></div>
+                <div><label for="beds_per_unit">PG Beds/Room (0=Whole)</label><input type="number" id="beds_per_unit" value="0" min="0" max="8" /></div>
+                <div><label for="monthly_base_rent">Monthly Rent (INR) *</label><input type="number" step="0.01" id="monthly_base_rent" required /></div>
+                <div><label for="security_deposit_amount">Security Deposit (INR)</label><input type="number" step="0.01" id="security_deposit_amount" /></div>
+                <div><label for="maintenance_cam_amount">Monthly CAM (INR)</label><input type="number" step="0.01" id="maintenance_cam_amount" value="0" /></div>
+                <div class="full-span checkbox-box">
+                  <label class="checkbox-row" for="is_listed_public">
+                    <input type="checkbox" id="is_listed_public" checked />
+                    <span>Publish on Vacancy Micro-Site when Vacant</span>
+                  </label>
+                </div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Generate Units / Beds</button></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Interactive Unit &amp; PG Bed Matrix</h3></div>
+              <div id="unitListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: KEYS AND ASSETS -->
+        <section id="tab-assets" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Handover Keys, Fixtures &amp; Parking/EV</h3></div>
+              <form id="assetForm">
+                <div style="margin-bottom:14px;"><label for="asset_unit_id">Select Unit / Bed *</label><select id="asset_unit_id" required></select></div>
+                <div id="assetRepeaterRows"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;">
+                  <button type="button" class="btn btn-sm" id="addMoreAssetBtn">+ Add More Item</button>
+                  <span style="font-size:0.78rem;color:var(--text-muted);" id="assetRowCounter">1 item ready</span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save All Handover Items</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row">
+                <h3 class="card-title">Unit Handover Checklist</h3>
+                <div class="action-cluster">
+                  <button type="button" class="btn btn-sm" onclick="openHandoverPrint()">Print / Share</button>
+                  <button type="button" class="btn btn-sm btn-wa" onclick="shareHandoverWhatsApp()">WhatsApp</button>
+                </div>
+              </div>
+              <div id="assetListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MODULE B — VACANCY MICRO-SITE & LEAD CRM -->
+        <section id="tab-leads" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Capture Prospect Inquiry &amp; Showing Slot</h3></div>
+              <form id="leadForm" class="form-grid">
+                <div><label for="lead_property_id">Property *</label><select id="lead_property_id" required></select></div>
+                <div><label for="lead_unit_id">Vacant Unit / Bed</label><select id="lead_unit_id"></select></div>
+                <div><label for="lead_name">Prospect Name *</label><input type="text" id="lead_name" required /></div>
+                <div><label for="lead_phone">WhatsApp / Phone *</label><input type="tel" id="lead_phone" required /></div>
+                <div>
+                  <label for="lead_profile">Applicant Profile</label>
+                  <select id="lead_profile">
+                    <option value="FAMILY">Family</option>
+                    <option value="BACHELOR">Bachelor / Student</option>
+                    <option value="CORPORATE">Corporate Lease</option>
+                    <option value="COMMERCIAL">Commercial B2B</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="lead_food">Food / House Preference</label>
+                  <select id="lead_food">
+                    <option value="ANY">Any / Not Applicable</option>
+                    <option value="VEG_ONLY">Pure Veg Only</option>
+                    <option value="NON_VEG_OK">Veg / Non-Veg Allowed</option>
+                  </select>
+                </div>
+                <div><label for="lead_budget">Max Budget (INR/mo)</label><input type="number" id="lead_budget" placeholder="15000" /></div>
+                <div><label for="lead_slot">Inspection Showing Slot</label><input type="datetime-local" id="lead_slot" /></div>
+                <div class="full-span"><label for="lead_notes">Employer / College / Notes</label><input type="text" id="lead_notes" placeholder="Infosys Bhubaneswar / KIIT Student" /></div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Save Prospect &amp; Schedule Showing</button></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Live Vacancy Showcase &amp; Prospect Showings</h3></div>
+              <div id="vacancyShowcaseContainer" style="margin-bottom:16px;"></div>
+              <div id="leadListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: CO-OWNER SPLITS -->
+        <section id="tab-coowners" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Co-Owner Splits (100% Total)</h3></div>
+              <form id="coOwnerForm">
+                <div style="margin-bottom:12px;"><label for="co_property_id">Select Property *</label><select id="co_property_id" required></select></div>
+                <div id="coOwnerRows"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0;">
+                  <button type="button" class="btn btn-sm" id="addCoOwnerRowBtn">+ Add Co-Owner / HUF / NRI</button>
+                  <strong id="splitTotalIndicator" style="font-size:0.88rem;">Total: 100.00%</strong>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save Ownership Splits</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Co-Owner &amp; TDS/PAN Registry</h3></div>
+              <div id="coOwnerListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: TENANCY, RENEWALS & DPDP MASKED KYC -->
+        <section id="tab-tenancies" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Onboard Tenancy &amp; DPDP Masked KYC</h3></div>
+              <form id="tenancyForm" class="form-grid">
+                <div class="full-span"><label for="ten_unit_id">Vacant Unit / PG Bed *</label><select id="ten_unit_id" required></select></div>
+                <div><label for="lease_type_code">Lease Type *</label><select id="lease_type_code" required></select></div>
+                <div><label for="tenant_type_code">Tenant Category *</label><select id="tenant_type_code" required></select></div>
+                <div><label for="ten_start_date">Lease Start Date *</label><input type="date" id="ten_start_date" required /></div>
+                <div><label for="ten_end_date">Lease End Date *</label><input type="date" id="ten_end_date" required /></div>
+                <div><label for="lock_in_months">Lock-In (Months)</label><input type="number" id="lock_in_months" value="6" min="0" /></div>
+                <div><label for="notice_period_days">Notice Period (Days)</label><input type="number" id="notice_period_days" value="30" min="0" /></div>
+                <div>
+                  <label for="tds_rate_pct">Sec 393 TDS Rate (%)</label>
+                  <select id="tds_rate_pct">
+                    <option value="0">0% (Exempt / Below Threshold)</option>
+                    <option value="2">2% (Individual/HUF &gt; ₹50k/mo)</option>
+                    <option value="10">10% (Business/Corporate)</option>
+                    <option value="31.2">31.2% (NRI Landlord Sec 393(2))</option>
+                  </select>
+                </div>
+                <div><label for="ruid_number">Rent Authority ID (RUID)</label><input type="text" id="ruid_number" placeholder="Optional" /></div>
+                <div class="full-span checkbox-box" style="display:flex;gap:16px;flex-wrap:wrap;">
+                  <label><input type="checkbox" id="gst_applicable" /> 18% Commercial GST</label>
+                  <label><input type="checkbox" id="rcm_applicable" /> GST Reverse Charge (RCM)</label>
+                </div>
+                <div class="full-span">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong>Co-Tenants &amp; DPDP Rules 2025 KYC</strong>
+                    <button type="button" class="btn btn-sm" id="addOccupantBtn">+ Add Co-Tenant / Roommate</button>
+                  </div>
+                  <div id="occupantRows"></div>
+                </div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Activate Tenancy &amp; KYC</button></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Active Tenancies, 1-Click Renewal &amp; Police Packet</h3></div>
+              <div id="tenancyListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: SUB-METER PHOTO READINGS -->
+        <section id="tab-meters" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Log Sub-Meter Reading + Photo Proof</h3></div>
+              <form id="meterForm" class="form-grid">
+                <div class="full-span"><label for="meter_unit_id">Unit / Bed *</label><select id="meter_unit_id" required></select></div>
+                <div><label for="meter_type">Meter Type *</label><select id="meter_type" required></select></div>
+                <div><label for="billing_month">Billing Month *</label><input type="month" id="billing_month" required /></div>
+                <div><label for="previous_reading">Previous Reading *</label><input type="number" step="0.01" id="previous_reading" required /></div>
+                <div><label for="current_reading">Current Reading *</label><input type="number" step="0.01" id="current_reading" required /></div>
+                <div class="full-span"><label for="rate_per_unit">Tariff Rate per Unit (INR) *</label><input type="number" step="0.01" id="rate_per_unit" value="8.50" required /></div>
+                <div class="full-span">
+                  <label for="meter_photo_input">Meter Photo (Device Memory Only) *</label>
+                  <input type="file" id="meter_photo_input" accept="image/*" capture="environment" required />
+                  <div id="meterPhotoPreviewWrap" style="margin-top:8px;display:none;">
+                    <img id="meterPhotoPreview" alt="Meter Proof" style="max-height:130px;border-radius:8px;border:1px solid var(--border-strong);" />
+                    <div id="meterHashText" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"></div>
+                  </div>
+                </div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Save Meter Reading</button></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Verified Utility Meter Log</h3></div>
+              <div id="meterListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: RENT BILLING WITH PRORATION, AUTO-ARREARS & PARTIAL PAYMENT -->
+        <section id="tab-billing" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row">
+                <h3 class="card-title">Generate Invoice (Auto-Adjusts Missed/Partial Rent)</h3>
+                <button type="button" class="btn btn-sm" onclick="applyMidMonthProration()">Prorate Mid-Month</button>
+              </div>
+              <form id="invoiceForm" class="form-grid">
+                <div class="full-span"><label for="inv_tenancy_id">Select Active Tenancy *</label><select id="inv_tenancy_id" required></select></div>
+                <div class="full-span ledger-callout" id="tenancyLedgerBanner">
+                  Select a tenancy to view live unpaid arrears or advance credits.
+                </div>
+                <div><label for="inv_period_start">Period Start *</label><input type="date" id="inv_period_start" required /></div>
+                <div><label for="inv_period_end">Period End *</label><input type="date" id="inv_period_end" required /></div>
+                <div><label for="inv_due_date">Payment Due Date *</label><input type="date" id="inv_due_date" required /></div>
+                <div><label for="inv_base_rent">Base Rent (INR) *</label><input type="number" step="0.01" id="inv_base_rent" required /></div>
+                <div><label for="inv_utility">Electricity / Utility (INR)</label><input type="number" step="0.01" id="inv_utility" value="0" /></div>
+                <div><label for="inv_cam">CAM / DG Backup (INR)</label><input type="number" step="0.01" id="inv_cam" value="0" /></div>
+                <div><label for="inv_late_fee">Late Penalty (INR)</label><input type="number" step="0.01" id="inv_late_fee" value="0" /></div>
+                <div><label for="inv_repair_credit">Manual Credit (-INR)</label><input type="number" step="0.01" id="inv_repair_credit" value="0" /></div>
+                <div class="full-span checkbox-box">
+                  <label class="checkbox-row" for="auto_carry_forward">
+                    <input type="checkbox" id="auto_carry_forward" checked />
+                    <div>
+                      <strong>Auto-Carry Forward Previous Unpaid/Partial Arrears &amp; Apply Advance Wallet Credit</strong>
+                      <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">Automatically rolls missed/partial balances into this invoice and deducts advance/repair credit.</div>
+                    </div>
+                  </label>
+                </div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Generate Auto-Adjusted Invoice</button></div>
+              </form>
+
+              <hr style="margin:18px 0;border:none;border-top:1px solid var(--border-color);" />
+
+              <div class="card-header-row"><h3 class="card-title">Log Full, Partial, or Advance Payment</h3></div>
+              <form id="paymentForm" class="form-grid">
+                <div class="full-span"><label for="pay_invoice_id">Select Open Invoice *</label><select id="pay_invoice_id" required></select></div>
+                <div><label for="pay_mode_code">Payment Mode *</label><select id="pay_mode_code" required></select></div>
+                <div>
+                  <label for="pay_collected_by">Collected By *</label>
+                  <select id="pay_collected_by">
+                    <option value="TENANT_SELF">Tenant Self (UPI / Bank)</option>
+                    <option value="LANDLORD">Landlord Direct</option>
+                    <option value="MANAGER">Property Manager (Cash Needs Ack)</option>
+                  </select>
+                </div>
+                <div><label for="pay_amount">Amount Paid (Partial or Full) *</label><input type="number" step="0.01" id="pay_amount" required /></div>
+                <div><label for="pay_utr">UTR / UPI Ref / Note</label><input type="text" id="pay_utr" placeholder="Partial / UTR Ref" /></div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Record Payment &amp; Update Balance</button></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Invoices, Carried Arrears, UPI &amp; HRA Receipts</h3></div>
+              <div id="invoiceListContainer"></div>
+              <h3 class="card-title" style="margin-top:20px;margin-bottom:12px;">Collections &amp; Manager Cash Ack Queue</h3>
+              <div id="paymentListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 9: MAINTENANCE SLA & DEPOSIT SETTLEMENT -->
+        <section id="tab-maintenance" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Log Maintenance Ticket / Emergency Repair</h3></div>
+              <form id="ticketForm" class="form-grid">
+                <div><label for="tkt_property_id">Property *</label><select id="tkt_property_id" required></select></div>
+                <div><label for="tkt_unit_id">Unit / Bed (Optional)</label><select id="tkt_unit_id"></select></div>
+                <div><label for="tkt_category">Issue Category *</label><select id="tkt_category" required></select></div>
+                <div>
+                  <label for="tkt_urgency">Urgency / SLA *</label>
+                  <select id="tkt_urgency">
+                    <option value="NORMAL">Normal (48h SLA)</option>
+                    <option value="HIGH">High (24h SLA)</option>
+                    <option value="EMERGENCY">Emergency (4h SLA)</option>
+                  </select>
+                </div>
+                <div class="full-span"><label for="tkt_desc">Issue &amp; Resolution Description *</label><input type="text" id="tkt_desc" placeholder="Concealed valve leak / AC gas top-up" required /></div>
+                <div><label for="tkt_vendor_name">Vendor / Technician Name</label><input type="text" id="tkt_vendor_name" /></div>
+                <div><label for="tkt_vendor_phone">Vendor WhatsApp</label><input type="tel" id="tkt_vendor_phone" /></div>
+                <div><label for="tkt_cost">Repair Cost (INR)</label><input type="number" step="0.01" id="tkt_cost" value="0" /></div>
+                <div class="checkbox-box" style="display:flex;align-items:center;">
+                  <label class="checkbox-row" for="tkt_paid_by_tenant">
+                    <input type="checkbox" id="tkt_paid_by_tenant" />
+                    <span style="font-size:0.78rem;"><strong>Paid by Tenant Upfront</strong> (Auto-credit to next rent bill)</span>
+                  </label>
+                </div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Save Ticket &amp; Apply Credit</button></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Maintenance Tickets &amp; Vendor Dispatch</h3></div>
+              <div id="ticketListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 10: 24H ENTRY NOTICES & VISITOR GATE LOG -->
+        <section id="tab-notices" class="tab-panel">
+          <div class="workspace-grid">
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">24-Hour Entry Notice / Building Broadcast</h3></div>
+              <form id="noticeForm" class="form-grid" style="margin-bottom:20px;">
+                <div><label for="not_property_id">Property *</label><select id="not_property_id" required></select></div>
+                <div><label for="not_unit_id">Unit (Blank = Whole Building)</label><select id="not_unit_id"></select></div>
+                <div><label for="not_type">Notice Type *</label><select id="not_type" required></select></div>
+                <div><label for="not_scheduled">Scheduled Date &amp; Time</label><input type="datetime-local" id="not_scheduled" /></div>
+                <div class="full-span"><label for="not_title">Notice Subject *</label><input type="text" id="not_title" placeholder="24-Hour Advance Notice for Annual AC Servicing" required /></div>
+                <div class="full-span"><label for="not_body">Official Notice Message *</label><textarea id="not_body" rows="2" placeholder="Dear Tenant, per lease terms we are issuing 24-hour advance notice..." required></textarea></div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Log Notice &amp; Prepare WhatsApp</button></div>
+              </form>
+
+              <hr style="margin:16px 0;border:none;border-top:1px solid var(--border-color);" />
+
+              <div class="card-header-row"><h3 class="card-title">Overnight PG Guest / Domestic Help Gate Pass</h3></div>
+              <form id="gateForm" class="form-grid">
+                <div><label for="gate_property_id">Property *</label><select id="gate_property_id" required></select></div>
+                <div><label for="gate_unit_id">Unit / Bed</label><select id="gate_unit_id"></select></div>
+                <div><label for="gate_pass_type">Pass Category *</label><select id="gate_pass_type" required></select></div>
+                <div><label for="gate_valid">Valid Until</label><input type="datetime-local" id="gate_valid" /></div>
+                <div><label for="gate_name">Guest / Maid / Driver Name *</label><input type="text" id="gate_name" required /></div>
+                <div><label for="gate_phone">Mobile / ID Ref</label><input type="text" id="gate_phone" /></div>
+                <div class="full-span"><button type="submit" class="btn btn-primary" style="width:100%;">Issue Gate Pass</button></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row"><h3 class="card-title">Statutory Notices &amp; Gate Pass Registry</h3></div>
+              <div id="noticeListContainer" style="margin-bottom:18px;"></div>
+              <h4 class="card-title" style="margin-bottom:10px;">Active Guest &amp; Domestic-Help Gate Passes</h4>
+              <div id="gateListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 11: CO-OWNER P&L & AUDIT TRAIL -->
+        <section id="tab-pnl" class="tab-panel">
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header-row">
+              <h3 class="card-title">Property P&amp;L &amp; Co-Owner Net Payout Distribution</h3>
+              <div class="action-cluster">
+                <button type="button" class="btn btn-sm" onclick="openPnlPrint()">Print / Share Statement</button>
+              </div>
+            </div>
+            <div id="pnlListContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row"><h3 class="card-title">Immutable System Audit Trail</h3></div>
+            <div id="auditListContainer"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXTUAL PRINT & INTERACTIVE ENTITY DRILL-DOWN MODAL -->
+  <div id="printModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-header-row no-print">
+        <strong id="modalHeading">Details &amp; Voucher</strong>
+        <div class="action-cluster">
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.print()">Print / Save PDF</button>
+          <button type="button" class="btn btn-sm" id="nativeShareBtn">Share</button>
+          <a id="modalWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp</a>
+          <button type="button" class="btn btn-sm" onclick="closePrintModal()">Close</button>
+        </div>
+      </div>
+      <div id="voucherPrintArea" class="voucher-box"></div>
+    </div>
+  </div>
+
+  <footer class="no-print">
+    Designed and Developed by <a href="https://www.u3swebdev.in" target="_blank" rel="noopener noreferrer">U3S Business Developer</a> | Call or WhatsApp: <a href="https://wa.me/917992616555" target="_blank" rel="noopener noreferrer">7992616555</a>
+  </footer>
+
+  <script>
+    let state = {
+      lookups: [], managers: [], properties: [],
+      units: [], assets: [], co_owners: [],
+      tenancies: [], readings: [], invoices: [], payments: [],
+      tickets: [], notices: [], pnl: [], audits: [], leads: [], gate_logs: []
+    };
+    let inMemoryMeterRef = '';
+    let currentSharePayload = { title: 'HapiTanent Document', text: '', waUrl: 'https://wa.me/' };
+
+    // Theme Persistence
+    const themeSelector = document.getElementById('themeSelector');
+    const savedTheme = localStorage.getItem('hapitanent_theme') || 'porcelain';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeSelector.value = savedTheme;
+    themeSelector.addEventListener('change', (e) => {
+      document.documentElement.setAttribute('data-theme', e.target.value);
+      localStorage.setItem('hapitanent_theme', e.target.value);
+    });
+
+    // Role Portal Switcher (RBAC Least-Privilege Isolation: Landlord vs Manager vs Tenant)
+    const roleSelector = document.getElementById('roleSelector');
+    roleSelector.addEventListener('change', (e) => {
+      const role = e.target.value;
+      const items = [...document.querySelectorAll('.nav-item')];
+      items.forEach(item => {
+        const allowed = (item.dataset.roles || '').split(',');
+        item.classList.toggle('role-hidden', !allowed.includes(role));
+      });
+      const firstVisible = items.find(i => !i.classList.contains('role-hidden'));
+      if (firstVisible) firstVisible.click();
+      showAlert(`Switched Portal View to ${roleSelector.options[roleSelector.selectedIndex].text}`);
+    });
+
+    function toggleSidebar(open) {
+      document.getElementById('appSidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+    }
+
+    function navigateToTab(tabId) {
+      const btn = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+      if (btn && !btn.classList.contains('role-hidden')) btn.click();
+    }
+
+    function showAlert(msg, isError = false) {
+      const el = document.getElementById('globalAlert');
+      el.textContent = msg;
+      el.className = `alert-banner show ${isError ? 'alert-error' : 'alert-success'}`;
+      setTimeout(() => { el.classList.remove('show'); }, 4500);
+    }
+
+    function cleanPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      return digits.length === 10 ? '91' + digits : digits;
+    }
+
+    function buildWaLink(phone, message) {
+      const p = cleanPhone(phone);
+      const encoded = encodeURIComponent(message);
+      return p ? `https://wa.me/${p}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    // Sidebar Navigation
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        document.getElementById('activePageTitle').textContent = btn.dataset.title;
+        document.getElementById('activePageSub').textContent = btn.dataset.sub;
+        toggleSidebar(false);
+      });
+    });
+
+    // Optional Manager Toggle
+    const hasManagerChk = document.getElementById('has_manager');
+    const managerDrawer = document.getElementById('managerDrawer');
+    const managerModeSel = document.getElementById('manager_mode');
+    hasManagerChk.addEventListener('change', () => managerDrawer.classList.toggle('active', hasManagerChk.checked));
+    managerModeSel.addEventListener('change', () => {
+      const isNew = managerModeSel.value === 'NEW';
+      document.getElementById('existingMgrWrap').style.display = isNew ? 'none' : 'block';
+      document.getElementById('newMgrNameWrap').style.display = isNew ? 'block' : 'none';
+      document.getElementById('newMgrPhoneWrap').style.display = isNew ? 'block' : 'none';
+    });
+
+    // Multi-Item Handover Asset Repeater
+    function buildAssetCategoryOptions() {
+      const cats = state.lookups.filter(l => l.category === 'ASSET_CATEGORY');
+      return cats.length ? cats.map(c => `<option value="${c.code}">${c.label}</option>`).join('') : '<option value="KEY">Keys</option>';
+    }
+
+    function addAssetRepeaterRow() {
+      const container = document.getElementById('assetRepeaterRows');
+      const idx = container.children.length + 1;
+      const div = document.createElement('div');
+      div.className = 'repeater-card asset-item-row';
+      div.innerHTML = `
+        <div class="repeater-top">
+          <span>Handover Item #${idx}</span>
+          ${idx > 1 ? `<button type="button" class="btn btn-sm" style="color:var(--danger-text);" onclick="this.closest('.asset-item-row').remove(); updateAssetRowLabels();">Remove</button>` : ''}
+        </div>
+        <div class="form-grid">
+          <div><label>Category *</label><select class="as-cat" required>${buildAssetCategoryOptions()}</select></div>
+          <div><label>Quantity *</label><input type="number" class="as-qty" value="1" min="1" required /></div>
+          <div class="full-span"><label>Item / Key / Fixture Description *</label><input type="text" class="as-name" placeholder="Main Door Keys / Split AC / 4W Bay" required /></div>
+          <div><label>Serial / Bay / EV ID</label><input type="text" class="as-serial" placeholder="Appliance serial or bay no." /></div>
+          <div><label>Condition</label><input type="text" class="as-notes" placeholder="Working / New" /></div>
+        </div>
+      `;
+      container.appendChild(div);
+      updateAssetRowLabels();
+    }
+
+    function updateAssetRowLabels() {
+      const rows = [...document.querySelectorAll('.asset-item-row')];
+      rows.forEach((r, i) => {
+        const span = r.querySelector('.repeater-top span');
+        if (span) span.textContent = `Handover Item #${i + 1}`;
+      });
+      document.getElementById('assetRowCounter').textContent = `${rows.length} item(s) ready`;
+    }
+    document.getElementById('addMoreAssetBtn').addEventListener('click', addAssetRepeaterRow);
+
+    // Co-Owner Repeater
+    function buildOwnerTypeOptions() {
+      const types = state.lookups.filter(l => l.category === 'OWNER_TYPE');
+      return types.length ? types.map(t => `<option value="${t.code}">${t.label}</option>`).join('') : '<option value="SOLO">Solo</option>';
+    }
+
+    function addCoOwnerRow(prefill = {}) {
+      const container = document.getElementById('coOwnerRows');
+      const div = document.createElement('div');
+      div.className = 'repeater-card';
+      div.innerHTML = `
+        <div class="form-grid">
+          <div><label>Owner / HUF / NRI Name *</label><input type="text" class="co-name" value="${prefill.full_name || ''}" required /></div>
+          <div><label>Phone / WhatsApp *</label><input type="tel" class="co-phone" value="${prefill.phone || ''}" required /></div>
+          <div><label>Owner Type *</label><select class="co-type">${buildOwnerTypeOptions()}</select></div>
+          <div><label>Share (%) *</label><input type="number" step="0.01" class="co-pct" value="${prefill.ownership_pct || '100'}" required /></div>
+          <div><label>PAN</label><input type="text" maxlength="10" class="co-pan" placeholder="ABCDE1234F" /></div>
+          <div><label>Settlement UPI VPA</label><input type="text" class="co-upi" placeholder="owner@upi" /></div>
+          <div><label>Bank Account No.</label><input type="text" class="co-acct" /></div>
+          <div><label>IFSC Code</label><input type="text" class="co-ifsc" /></div>
+        </div>
+        <div style="text-align:right;margin-top:8px;">
+          <button type="button" class="btn btn-sm" style="color:var(--danger-text);" onclick="this.closest('.repeater-card').remove(); recalcSplits();">Remove</button>
+        </div>
+      `;
+      container.appendChild(div);
+      div.querySelector('.co-pct').addEventListener('input', recalcSplits);
+      recalcSplits();
+    }
+
+    function recalcSplits() {
+      const total = [...document.querySelectorAll('.co-pct')].reduce((a, b) => a + Number(b.value || 0), 0);
+      const ind = document.getElementById('splitTotalIndicator');
+      ind.textContent = `Total: ${total.toFixed(2)}%`;
+      ind.style.color = Math.abs(total - 100) <= 0.01 ? 'var(--success-text)' : 'var(--danger-text)';
+    }
+    document.getElementById('addCoOwnerRowBtn').addEventListener('click', () => addCoOwnerRow({ ownership_pct: '0' }));
+
+    // Occupant Repeater
+    function addOccupantRow(prefill = {}) {
+      const container = document.getElementById('occupantRows');
+      const div = document.createElement('div');
+      div.className = 'repeater-card occupant-row';
+      div.innerHTML = `
+        <div class="form-grid">
+          <div><label>Tenant / Roommate Name *</label><input type="text" class="occ-name" required /></div>
+          <div><label>WhatsApp / Mobile *</label><input type="tel" class="occ-phone" required /></div>
+          <div><label>Rent Split (%) *</label><input type="number" step="0.01" class="occ-share" value="${prefill.share || '100'}" required /></div>
+          <div><label>ID Last 4 Digits (DPDP Masked)</label><input type="text" maxlength="4" class="occ-id4" placeholder="1234" /></div>
+          <div><label>Tenant PAN</label><input type="text" maxlength="10" class="occ-pan" /></div>
+          <div><label>Police Verification</label>
+            <select class="occ-police">
+              <option value="SUBMITTED">Packet Submitted</option>
+              <option value="VERIFIED">Verified</option>
+              <option value="PENDING">Pending</option>
+            </select>
+          </div>
+          <div><label>Parent / Corp Payer Name</label><input type="text" class="occ-payer" /></div>
+          <div><label>Parent / Payer WhatsApp</label><input type="tel" class="occ-payer-phone" /></div>
+          <div class="full-span">
+            <label class="checkbox-row">
+              <input type="checkbox" class="occ-dpdp" checked required />
+              <span style="font-size:0.78rem;">DPDP Rules 2025 Consent: Purpose-limited KYC with masked ID &amp; 90-day post-exit purge.</span>
+            </label>
+          </div>
+        </div>
+        <div style="text-align:right;margin-top:6px;">
+          <button type="button" class="btn btn-sm" style="color:var(--danger-text);" onclick="this.closest('.occupant-row').remove();">Remove</button>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+    document.getElementById('addOccupantBtn').addEventListener('click', () => addOccupantRow({ share: '50' }));
+
+    // In-Memory Meter Photo Preview
+    document.getElementById('meter_photo_input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      inMemoryMeterRef = `MEM-PROOF-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '')}`;
+      document.getElementById('meterPhotoPreview').src = URL.createObjectURL(file);
+      document.getElementById('meterHashText').textContent = `In-Memory Ref: ${inMemoryMeterRef} (${Math.round(file.size / 1024)} KB — not stored in DB)`;
+      document.getElementById('meterPhotoPreviewWrap').style.display = 'block';
+    });
+
+    // Mid-Month Proration Helper (Module E)
+    function applyMidMonthProration() {
+      const startVal = document.getElementById('inv_period_start').value;
+      const endVal = document.getElementById('inv_period_end').value;
+      const fullRent = Number(document.getElementById('inv_base_rent').value || 0);
+      if (!startVal || !endVal || fullRent <= 0) {
+        return showAlert('Enter Period Start, Period End, and Base Rent first to prorate.', true);
+      }
+      const d1 = new Date(startVal);
+      const d2 = new Date(endVal);
+      const daysUsed = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1);
+      const daysInMonth = new Date(d1.getFullYear(), d1.getMonth() + 1, 0).getDate();
+      const prorated = ((fullRent / daysInMonth) * daysUsed).toFixed(2);
+      document.getElementById('inv_base_rent').value = prorated;
+      showAlert(`Prorated for ${daysUsed}/${daysInMonth} days: ₹${prorated}`);
+    }
+
+    // Live Arrears & Advance Credit Preview on Tenancy Change
+    document.getElementById('inv_tenancy_id').addEventListener('change', async (e) => {
+      const tid = e.target.value;
+      const t = state.tenancies.find(x => x.tenancy_id === tid);
+      if (!t) return;
+      document.getElementById('inv_base_rent').value = t.monthly_base_rent || 0;
+      document.getElementById('inv_cam').value = t.maintenance_cam_amount || 0;
+
+      const bal = await fetch(`/api/modules-cde/tenancies/${tid}/ledger-preview`).then(r => r.json());
+      const banner = document.getElementById('tenancyLedgerBanner');
+      if (bal.success) {
+        banner.innerHTML = `<strong>Live Tenancy Ledger:</strong> Unpaid / Partial Arrears to Roll Forward: <strong style="color:var(--danger-text);">₹${bal.unpaid_arrears.toFixed(2)}</strong> (${bal.open_invoice_count} open bill) | Available Advance / Repair Credit: <strong style="color:var(--success-text);">₹${bal.available_credit.toFixed(2)}</strong>`;
+      }
+    });
+
+    document.getElementById('pay_invoice_id').addEventListener('change', (e) => {
+      const inv = state.invoices.find(x => x.invoice_id === e.target.value);
+      if (inv) {
+        document.getElementById('pay_amount').value = Math.max(0, Number(inv.net_payable) - Number(inv.amount_paid)).toFixed(2);
+      }
+    });
+
+    async function refreshAll() {
+      const [boot, modA, modCDE, modFGHI] = await Promise.all([
+        fetch('/api/bootstrap').then(r => r.json()),
+        fetch('/api/module-a/overview').then(r => r.json()),
+        fetch('/api/modules-cde/overview').then(r => r.json()),
+        fetch('/api/modules-fghi/overview').then(r => r.json())
+      ]);
+
+      if (!boot.success) return;
+
+      state = {
+        lookups: boot.lookups,
+        managers: boot.managers,
+        properties: boot.properties,
+        units: modA.units || [],
+        assets: modA.assets || [],
+        co_owners: modA.co_owners || [],
+        tenancies: modCDE.tenancies || [],
+        readings: modCDE.readings || [],
+        invoices: modCDE.invoices || [],
+        payments: modCDE.payments || [],
+        tickets: modFGHI.tickets || [],
+        notices: modFGHI.notices || [],
+        pnl: modFGHI.pnl || [],
+        audits: modFGHI.audits || [],
+        leads: modFGHI.leads || [],
+        gate_logs: modFGHI.gate_logs || []
+      };
+
+      document.getElementById('kpiProps').textContent = boot.stats.total_properties || 0;
+      document.getElementById('kpiUnits').textContent = `${boot.stats.total_units || 0} / ${boot.stats.vacant_units || 0}`;
+      document.getElementById('kpiTenancies').textContent = boot.stats.active_tenancies || 0;
+      document.getElementById('kpiDues').textContent = `₹${Number(boot.stats.pending_dues || 0).toLocaleString('en-IN')}`;
+
+      const fillSelect = (id, cat) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = state.lookups.filter(l => l.category === cat).map(l => `<option value="${l.code}">${l.label}</option>`).join('');
+      };
+
+      fillSelect('property_type_code', 'PROPERTY_TYPE');
+      fillSelect('unit_type_code', 'UNIT_TYPE');
+      fillSelect('lease_type_code', 'LEASE_TYPE');
+      fillSelect('tenant_type_code', 'TENANT_TYPE');
+      fillSelect('meter_type', 'METER_TYPE');
+      fillSelect('pay_mode_code', 'PAYMENT_MODE');
+      fillSelect('tkt_category', 'TICKET_CATEGORY');
+      fillSelect('not_type', 'NOTICE_TYPE');
+      fillSelect('gate_pass_type', 'GATE_PASS_TYPE');
+
+      const propOpts = state.properties.length
+        ? state.properties.map(p => `<option value="${p.property_id}">${p.property_name} (${p.property_code})</option>`).join('')
+        : '<option value="">Create a property first</option>';
+      ['unit_property_id', 'co_property_id', 'tkt_property_id', 'not_property_id', 'lead_property_id', 'gate_property_id'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = propOpts;
+      });
+
+      const unitOpts = state.units.length
+        ? state.units.map(u => `<option value="${u.unit_id}">${u.property_name} — ${u.unit_number}${u.bed_label ? ' (' + u.bed_label + ')' : ''}</option>`).join('')
+        : '<option value="">Generate a unit/bed first</option>';
+      document.getElementById('asset_unit_id').innerHTML = unitOpts;
+      document.getElementById('meter_unit_id').innerHTML = unitOpts;
+      document.getElementById('tkt_unit_id').innerHTML = `<option value="">Whole Building / Common Area</option>` + unitOpts;
+      document.getElementById('not_unit_id').innerHTML = `<option value="">All Units (Building Broadcast)</option>` + unitOpts;
+      document.getElementById('gate_unit_id').innerHTML = `<option value="">Common Gate / Building</option>` + unitOpts;
+
+      const vacantUnits = state.units.filter(u => u.occupancy_status === 'VACANT');
+      const vacantOpts = vacantUnits.length
+        ? vacantUnits.map(u => `<option value="${u.unit_id}">${u.property_name} — ${u.unit_number}${u.bed_label ? ' (' + u.bed_label + ')' : ''} (₹${u.monthly_base_rent}/mo)</option>`).join('')
+        : '<option value="">No vacant units available</option>';
+      document.getElementById('ten_unit_id').innerHTML = vacantOpts;
+      document.getElementById('lead_unit_id').innerHTML = `<option value="">Any Matching Vacant Unit</option>` + vacantOpts;
+
+      document.getElementById('inv_tenancy_id').innerHTML = state.tenancies.length
+        ? state.tenancies.map(t => `<option value="${t.tenancy_id}">${t.property_name} — ${t.unit_number}${t.bed_label ? ' (' + t.bed_label + ')' : ''} | ${(t.occupants[0] && t.occupants[0].full_name) || 'Tenant'} [Arrears: ₹${Number(t.live_arrears).toFixed(0)} | Credit: ₹${Number(t.available_credit).toFixed(0)}]</option>`).join('')
+        : '<option value="">Create a tenancy first</option>';
+
+      const openInvs = state.invoices.filter(i => ['UNPAID', 'PARTIAL', 'OVERDUE'].includes(i.status));
+      document.getElementById('pay_invoice_id').innerHTML = openInvs.length
+        ? openInvs.map(i => `<option value="${i.invoice_id}">${i.invoice_number} — ${i.property_name} (${i.unit_number}) | Bal: ₹${(Number(i.net_payable) - Number(i.amount_paid)).toFixed(2)}</option>`).join('')
+        : '<option value="">No open unpaid/partial invoices</option>';
+
+      const mgrSel = document.getElementById('manager_user_id');
+      if (!state.managers.length) {
+        mgrSel.innerHTML = '<option value="">No existing managers — Onboard New</option>';
+        managerModeSel.value = 'NEW';
+        managerModeSel.dispatchEvent(new Event('change'));
+      } else {
+        mgrSel.innerHTML = state.managers.map(m => `<option value="${m.user_id}">${m.full_name} (${m.phone})</option>`).join('');
+      }
+
+      if (!document.getElementById('assetRepeaterRows').children.length) addAssetRepeaterRow();
+      if (!document.getElementById('coOwnerRows').children.length) addCoOwnerRow({ ownership_pct: '100' });
+      if (!document.getElementById('occupantRows').children.length) addOccupantRow({ share: '100' });
+
+      if (state.tenancies.length) document.getElementById('inv_tenancy_id').dispatchEvent(new Event('change'));
+      if (openInvs.length) document.getElementById('pay_invoice_id').dispatchEvent(new Event('change'));
+
+      renderAllViews();
+    }
+
+    // Interactive Entity Drill-Down Functions
+    function inspectPropertyCard(propId) {
+      const p = state.properties.find(x => x.property_id === propId);
+      if (!p) return;
+      const units = state.units.filter(u => u.property_id === propId);
+      const occupied = units.filter(u => u.occupancy_status === 'OCCUPIED').length;
+      const html = `
+        <h2 style="margin-bottom:4px;">${p.property_name} (${p.property_code})</h2>
+        <p style="font-size:0.85rem;color:#475569;margin-bottom:12px;">${p.address_line1}, ${p.city}, ${p.state} - ${p.pincode}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:0.85rem;margin-bottom:14px;">
+          <div><strong>Category:</strong> ${p.property_type_label || p.property_type_code}</div>
+          <div><strong>Management:</strong> ${p.has_manager ? 'Manager: ' + p.manager_name : 'Self-Managed (Owner)'}</div>
+          <div><strong>Total Units/Beds:</strong> ${units.length} (${occupied} Occupied, ${units.length - occupied} Vacant)</div>
+          <div><strong>Carpet Area:</strong> ${p.carpet_area_sqft || 'N/A'} Sq.Ft</div>
+        </div>
+        <p style="font-size:0.75rem;color:#64748b;text-align:center;">Designed and Developed by U3S Business Developer (www.u3swebdev.in) | 7992616555</p>
+      `;
+      openPrintModal(p.property_name, html, p.property_name, `Property Summary: ${p.property_name} (${p.city}) — ${units.length} units (${occupied} occupied).`, p.manager_phone || '');
+    }
+
+    function renderAllViews() {
+      // 1. Interactive Property Cards
+      document.getElementById('propertyListContainer').innerHTML = !state.properties.length
+        ? `<div class="empty-state"><strong>No properties registered yet.</strong><p style="font-size:0.82rem;margin-top:4px;">Create a Flat, PG, or Commercial property on the left.</p></div>`
+        : `<div class="entity-cards-grid">
+            ${state.properties.map(p => {
+              const pUnits = state.units.filter(u => u.property_id === p.property_id);
+              return `<div class="entity-card" onclick="inspectPropertyCard('${p.property_id}')">
+                <div>
+                  <div class="entity-card-head">
+                    <span class="entity-card-title">${p.property_name}</span>
+                    ${p.has_manager ? `<span class="badge badge-managed">Manager</span>` : `<span class="badge badge-self">Self-Managed</span>`}
+                  </div>
+                  <div class="entity-card-meta" style="margin-top:4px;">${p.property_code} • ${p.property_type_label || p.property_type_code}</div>
+                  <div class="entity-card-meta">${p.address_line1}, ${p.city} (${pUnits.length} units)</div>
+                </div>
+                <div class="action-cluster" onclick="event.stopPropagation()">
+                  <button type="button" class="btn btn-sm" onclick="inspectPropertyCard('${p.property_id}')">Inspect</button>
+                  <button type="button" class="btn btn-sm" onclick="navigateToTab('tab-units')">+ Units</button>
+                  <button type="button" class="btn btn-sm" style="color:var(--danger-text);" onclick="softDelete('/api/properties/${p.property_id}')">Archive</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+
+      // 2. Interactive Unit & PG Bed Matrix Cards
+      document.getElementById('unitListContainer').innerHTML = !state.units.length
+        ? `<div class="empty-state"><strong>No units or PG beds generated yet.</strong></div>`
+        : `<div class="entity-cards-grid">
+            ${state.units.map(u => `<div class="entity-card" onclick="navigateToTab('${u.occupancy_status === 'VACANT' ? 'tab-tenancies' : 'tab-billing'}')">
+              <div>
+                <div class="entity-card-head">
+                  <span class="entity-card-title">${u.unit_number}${u.bed_label ? ' • ' + u.bed_label : ''}</span>
+                  <span class="badge ${u.occupancy_status === 'OCCUPIED' ? 'badge-managed' : 'badge-vacant'}">${u.occupancy_status}</span>
+                </div>
+                <div class="entity-card-meta">${u.property_name} • ${u.floor_label}</div>
+                <div style="font-weight:700;margin-top:6px;">₹${Number(u.monthly_base_rent).toLocaleString('en-IN')}/mo <span style="font-weight:400;font-size:0.76rem;color:var(--text-muted);">(Dep ₹${Number(u.security_deposit_amount).toLocaleString('en-IN')})</span></div>
+              </div>
+              <div class="action-cluster" onclick="event.stopPropagation()">
+                ${u.occupancy_status === 'VACANT'
+                  ? `<button type="button" class="btn btn-sm btn-primary" onclick="navigateToTab('tab-tenancies')">Assign Tenant</button>`
+                  : `<button type="button" class="btn btn-sm" onclick="navigateToTab('tab-billing')">Bill Rent</button>`}
+                <button type="button" class="btn btn-sm" style="color:var(--danger-text);" onclick="softDelete('/api/module-a/units/${u.unit_id}')">Archive</button>
+              </div>
+            </div>`).join('')}
+          </div>`;
+
+      // 3. Handover Assets
+      document.getElementById('assetListContainer').innerHTML = !state.assets.length
+        ? `<div class="empty-state"><strong>No handover items logged yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Category</th><th>Item &amp; Serial</th><th>Qty</th><th>Action</th></tr></thead><tbody>
+            ${state.assets.map(a => `<tr onclick="openHandoverPrint()">
+              <td data-label="Unit"><strong>${a.property_name}</strong><br/><span style="font-size:0.76rem;color:var(--text-muted);">${a.unit_number}${a.bed_label ? ' (' + a.bed_label + ')' : ''}</span></td>
+              <td data-label="Category">${a.asset_category_label || a.asset_category}</td>
+              <td data-label="Item"><strong>${a.item_name}</strong>${a.serial_or_bay_no ? `<br/><span style="font-size:0.75rem;color:var(--text-muted);">ID: ${a.serial_or_bay_no}</span>` : ''}</td>
+              <td data-label="Qty"><strong>${a.quantity}</strong></td>
+              <td data-label="Action" onclick="event.stopPropagation()"><button type="button" class="btn btn-sm" style="color:var(--danger-text);" onclick="softDelete('/api/module-a/assets/${a.asset_id}')">Archive</button></td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+
+      // 4. Vacancies & Lead CRM
+      const vacUnits = state.units.filter(u => u.occupancy_status === 'VACANT');
+      document.getElementById('vacancyShowcaseContainer').innerHTML = !vacUnits.length
+        ? `<div class="ledger-callout">All units are currently occupied!</div>`
+        : `<div class="entity-cards-grid">
+            ${vacUnits.map(v => {
+              const waVac = `Available Rental: ${v.property_name} — ${v.unit_number}${v.bed_label ? ' (' + v.bed_label + ')' : ''} (${v.floor_label}). Rent: ₹${v.monthly_base_rent}/mo, Deposit: ₹${v.security_deposit_amount}. Contact via HapiTanent.`;
+              return `<div class="entity-card">
+                <div>
+                  <div class="entity-card-head"><span class="entity-card-title">${v.property_name} — ${v.unit_number}${v.bed_label ? ' (' + v.bed_label + ')' : ''}</span><span class="badge badge-vacant">VACANT</span></div>
+                  <div class="entity-card-meta">₹${v.monthly_base_rent}/mo • ${v.floor_label}</div>
+                </div>
+                <div class="action-cluster">
+                  <a href="${buildWaLink('', waVac)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Share Vacancy</a>
+                  <button type="button" class="btn btn-sm" onclick="shareText('Vacant Unit', '${waVac.replace(/'/g, "\\'")}')">Copy Link</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+
+      document.getElementById('leadListContainer').innerHTML = !state.leads.length
+        ? `<div class="empty-state"><strong>No prospect inquiries logged yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Prospect</th><th>Preference &amp; Budget</th><th>Showing Slot</th><th>WhatsApp</th></tr></thead><tbody>
+            ${state.leads.map(l => {
+              const lMsg = `Hi ${l.prospect_name}, your inspection showing for ${l.property_name}${l.unit_number ? ' (' + l.unit_number + ')' : ''} is confirmed. - HapiTanent`;
+              return `<tr>
+                <td data-label="Prospect"><strong>${l.prospect_name}</strong><br/><span style="font-size:0.75rem;color:var(--text-muted);">${l.prospect_phone}</span></td>
+                <td data-label="Pref">${l.tenant_profile} • ${l.food_pref} • Max ₹${l.budget_max}</td>
+                <td data-label="Slot">${l.showing_slot ? new Date(l.showing_slot).toLocaleString('en-IN') : 'Flexible'}</td>
+                <td data-label="Action"><a href="${buildWaLink(l.prospect_phone, lMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp</a></td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // 5. Co-Owners
+      document.getElementById('coOwnerListContainer').innerHTML = !state.co_owners.length
+        ? `<div class="empty-state"><strong>No co-owner splits mapped yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Property</th><th>Owner</th><th>Share</th><th>PAN / Tax</th><th>UPI / Bank</th></tr></thead><tbody>
+            ${state.co_owners.map(c => `<tr>
+              <td data-label="Property"><strong>${c.property_name}</strong></td>
+              <td data-label="Owner"><strong>${c.owner_name}</strong><br/><span style="font-size:0.76rem;color:var(--text-muted);">${c.owner_phone}</span></td>
+              <td data-label="Share"><span class="badge badge-managed">${Number(c.ownership_pct).toFixed(2)}%</span></td>
+              <td data-label="PAN/Tax">${c.pan_masked || 'Pending'}<br/><span style="font-size:0.75rem;color:var(--text-muted);">${c.is_nri ? 'NRI 31.2% TDS' : c.owner_type_code}</span></td>
+              <td data-label="Settlement">${c.upi_vpa || c.bank_account_masked || 'Not Set'}</td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+
+      // 6. Tenancies (with 1-Click Renewal & Police Verification Packet)
+      document.getElementById('tenancyListContainer').innerHTML = !state.tenancies.length
+        ? `<div class="empty-state"><strong>No active tenancies yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Occupants &amp; Masked KYC</th><th>Live Ledger &amp; Expiry</th><th>Actions</th></tr></thead><tbody>
+            ${state.tenancies.map(t => {
+              const occ0 = t.occupants[0] || {};
+              const waMsg = `Hello ${occ0.full_name || 'Tenant'}, Welcome to ${t.property_name} (${t.unit_number}${t.bed_label ? ' - ' + t.bed_label : ''}). Lease: ${t.start_date.slice(0,10)} to ${t.end_date.slice(0,10)}. Rent: ₹${t.monthly_base_rent}/mo. - HapiTanent`;
+              return `<tr>
+                <td data-label="Unit"><strong>${t.property_name}</strong><br/><span style="font-size:0.76rem;color:var(--text-muted);">${t.unit_number}${t.bed_label ? ' (' + t.bed_label + ')' : ''}</span></td>
+                <td data-label="Occupants">${t.occupants.map(o => `<div><strong>${o.full_name}</strong> (${o.rent_share_pct}%)<br/><span style="font-size:0.74rem;color:var(--text-muted);">ID: ${o.aadhaar_masked || 'N/A'} • Police: ${o.police_verification_status}</span></div>`).join('')}</td>
+                <td data-label="Ledger">
+                  <span class="badge ${Number(t.live_arrears) > 0 ? 'badge-unpaid' : 'badge-paid'}">Arrears: ₹${Number(t.live_arrears).toFixed(2)}</span><br/>
+                  <span style="font-size:0.74rem;color:var(--text-muted);">Ends: ${t.end_date.slice(0,10)}</span>
+                </td>
+                <td data-label="Actions">
+                  <div class="action-cluster">
+                    <a href="${buildWaLink(occ0.payer_phone || occ0.phone, waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp</a>
+                    <button type="button" class="btn btn-sm" onclick="renewTenancy('${t.tenancy_id}')">Renew +5%</button>
+                    <button type="button" class="btn btn-sm" onclick="openPolicePacket('${t.tenancy_id}')">Police KYC</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // 7. Meter Readings
+      document.getElementById('meterListContainer').innerHTML = !state.readings.length
+        ? `<div class="empty-state"><strong>No sub-meter readings logged yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Unit / Month</th><th>Units</th><th>Amount</th><th>WhatsApp</th></tr></thead><tbody>
+            ${state.readings.map(r => {
+              const unitsUsed = (Number(r.current_reading) - Number(r.previous_reading)).toFixed(2);
+              const totalAmt = (Number(unitsUsed) * Number(r.rate_per_unit)).toFixed(2);
+              const msg = `Meter Reading (${r.billing_month.slice(0,7)}) ${r.property_name} ${r.unit_number}: ${r.previous_reading} -> ${r.current_reading} (${unitsUsed} units @ ₹${r.rate_per_unit}) = ₹${totalAmt}. Ref: ${r.photo_proof_ref}`;
+              return `<tr>
+                <td data-label="Unit"><strong>${r.property_name} (${r.unit_number})</strong><br/><span style="font-size:0.75rem;color:var(--text-muted);">${r.billing_month.slice(0,7)}</span></td>
+                <td data-label="Units">${r.previous_reading} → <strong>${r.current_reading}</strong> (${unitsUsed})</td>
+                <td data-label="Amount"><strong>₹${totalAmt}</strong></td>
+                <td data-label="WhatsApp"><a href="${buildWaLink('', msg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp</a></td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // 8. Invoices (with 1-Click Late-Fee Waiver)
+      document.getElementById('invoiceListContainer').innerHTML = !state.invoices.length
+        ? `<div class="empty-state"><strong>No invoices generated yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Invoice &amp; Tenant</th><th>Breakdown &amp; Adjustments</th><th>Net &amp; Balance</th><th>UPI, WhatsApp &amp; Print</th></tr></thead><tbody>
+            ${state.invoices.map(inv => {
+              const bal = Math.max(0, Number(inv.net_payable) - Number(inv.amount_paid)).toFixed(2);
+              const upiUri = inv.primary_owner_upi
+                ? `upi://pay?pa=${encodeURIComponent(inv.primary_owner_upi)}&pn=${encodeURIComponent(inv.primary_owner_name || 'Landlord')}&am=${bal}&cu=INR&tn=${encodeURIComponent(inv.invoice_number)}`
+                : '';
+              const waMsg = `Rent Bill ${inv.invoice_number} (${inv.property_name} - ${inv.unit_number}): Rent ₹${inv.base_rent}, Prev Arrears ₹${inv.arrears_brought_forward || 0}, Credit -₹${inv.advance_credit_applied || 0}. Net Payable: ₹${Number(inv.net_payable).toFixed(2)} (Balance Due: ₹${bal}). ${inv.primary_owner_upi ? 'UPI: ' + inv.primary_owner_upi : ''} - HapiTanent`;
+              const badgeCls = inv.status === 'PAID' ? 'badge-paid' : (inv.status === 'ROLLED_OVER' ? 'badge-vacant' : (inv.status === 'PARTIAL' ? 'badge-pending' : 'badge-unpaid'));
+              return `<tr onclick="openInvoicePrint('${inv.invoice_id}')">
+                <td data-label="Invoice"><strong>${inv.invoice_number}</strong><br/><span style="font-size:0.75rem;color:var(--text-muted);">${inv.primary_tenant_name || 'Tenant'} • ${inv.property_name} (${inv.unit_number})</span></td>
+                <td data-label="Adjustments">
+                  Rent: ₹${inv.base_rent} | Util: ₹${inv.utility_charges}<br/>
+                  ${Number(inv.arrears_brought_forward) > 0 ? `<span style="font-size:0.74rem;color:var(--danger-text);">+ Arrears B/F: ₹${inv.arrears_brought_forward}</span><br/>` : ''}
+                  ${Number(inv.advance_credit_applied) > 0 ? `<span style="font-size:0.74rem;color:var(--success-text);">- Credit Applied: ₹${inv.advance_credit_applied}</span>` : ''}
+                </td>
+                <td data-label="Balance"><strong>₹${Number(inv.net_payable).toFixed(2)}</strong><br/><span class="badge ${badgeCls}">${inv.status} (Bal ₹${bal})</span></td>
+                <td data-label="Actions" onclick="event.stopPropagation()">
+                  <div class="action-cluster">
+                    ${upiUri && Number(bal) > 0 && inv.status !== 'ROLLED_OVER' ? `<a href="${upiUri}" class="btn btn-sm btn-primary">Pay UPI</a>` : ''}
+                    <a href="${buildWaLink(inv.payer_phone || inv.primary_tenant_phone, waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp</a>
+                    <button type="button" class="btn btn-sm" onclick="openInvoicePrint('${inv.invoice_id}')">Print / HRA</button>
+                    ${Number(inv.late_fee) > 0 ? `<button type="button" class="btn btn-sm" onclick="waiveLateFee('${inv.invoice_id}')">Waive Late Fee</button>` : ''}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // Payments
+      document.getElementById('paymentListContainer').innerHTML = !state.payments.length
+        ? `<div class="empty-state"><strong>No payments logged yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Mode &amp; Collector</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+            ${state.payments.map(pay => `<tr>
+              <td data-label="Invoice"><strong>${pay.invoice_number}</strong><br/><span style="font-size:0.74rem;color:var(--text-muted);">${pay.property_name} (${pay.unit_number})</span></td>
+              <td data-label="Mode">${pay.payment_mode_label || pay.payment_mode_code}<br/><span style="font-size:0.74rem;color:var(--text-muted);">By: ${pay.collected_by_role}</span></td>
+              <td data-label="Amount"><strong>₹${Number(pay.amount).toFixed(2)}</strong></td>
+              <td data-label="Status">
+                ${pay.verification_status === 'PENDING_OWNER_ACK'
+                  ? `<span class="badge badge-pending">Pending Owner Ack</span> <button type="button" class="btn btn-sm btn-primary" onclick="approveManagerCash('${pay.payment_id}')">Approve</button>`
+                  : `<span class="badge badge-paid">VERIFIED</span>`}
+              </td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+
+      // 9. Maintenance Tickets
+      document.getElementById('ticketListContainer').innerHTML = !state.tickets.length
+        ? `<div class="empty-state"><strong>No maintenance tickets logged yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Property / Issue</th><th>Vendor &amp; Cost</th><th>Status</th><th>WhatsApp / Action</th></tr></thead><tbody>
+            ${state.tickets.map(t => {
+              const vMsg = `Maintenance Dispatch (${t.urgency}): ${t.property_name} ${t.unit_number || ''} - ${t.description}. Please confirm ETA. - HapiTanent`;
+              return `<tr>
+                <td data-label="Issue"><strong>${t.property_name} ${t.unit_number ? '(' + t.unit_number + ')' : ''}</strong><br/><span style="font-size:0.76rem;color:var(--text-muted);">${t.category_label || t.category_code}: ${t.description}</span></td>
+                <td data-label="Cost">${t.vendor_name || 'In-House'} • <strong>₹${Number(t.actual_cost).toFixed(2)}</strong>${t.credited_to_rent ? `<br/><span class="badge badge-managed">Credited to Tenant Wallet</span>` : ''}</td>
+                <td data-label="Status"><span class="badge ${t.status === 'RESOLVED' ? 'badge-paid' : 'badge-pending'}">${t.status}</span></td>
+                <td data-label="Actions">
+                  <div class="action-cluster">
+                    <a href="${buildWaLink(t.vendor_phone || '', vMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Vendor</a>
+                    ${t.status !== 'RESOLVED' ? `<button type="button" class="btn btn-sm" onclick="resolveTicket('${t.ticket_id}')">Resolve</button>` : ''}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // 10. Notices & Gate Logs
+      document.getElementById('noticeListContainer').innerHTML = !state.notices.length
+        ? `<div class="empty-state"><strong>No 24-hour entry notices or broadcasts issued yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Property &amp; Type</th><th>Notice Content</th><th>WhatsApp / Share</th></tr></thead><tbody>
+            ${state.notices.map(n => {
+              const msg = `OFFICIAL NOTICE (${n.property_name}${n.unit_number ? ' - ' + n.unit_number : ''}): ${n.title} — ${n.message_body}`;
+              return `<tr>
+                <td data-label="Notice"><strong>${n.property_name}</strong><br/><span class="badge badge-vacant">${n.notice_type_label || n.notice_type_code}</span></td>
+                <td data-label="Message"><strong>${n.title}</strong><br/><span style="font-size:0.76rem;color:var(--text-muted);">${n.message_body}</span></td>
+                <td data-label="Share">
+                  <div class="action-cluster">
+                    <a href="${buildWaLink('', msg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp</a>
+                    <button type="button" class="btn btn-sm" onclick="shareText('${n.title.replace(/'/g, "\\'")}', '${msg.replace(/'/g, "\\'")}')">Share</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      document.getElementById('gateListContainer').innerHTML = !state.gate_logs.length
+        ? `<div class="empty-state"><strong>No guest or domestic-help gate passes logged yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Visitor / Helper</th><th>Pass Type</th><th>Property / Unit</th><th>WhatsApp</th></tr></thead><tbody>
+            ${state.gate_logs.map(g => {
+              const gMsg = `Gate Pass Approved (${g.property_name}${g.unit_number ? ' - ' + g.unit_number : ''}): ${g.visitor_name} (${g.pass_type_label || g.pass_type}). - HapiTanent`;
+              return `<tr>
+                <td data-label="Visitor"><strong>${g.visitor_name}</strong><br/><span style="font-size:0.75rem;color:var(--text-muted);">${g.visitor_phone || ''}</span></td>
+                <td data-label="Pass"><span class="badge badge-managed">${g.pass_type_label || g.pass_type}</span></td>
+                <td data-label="Unit">${g.property_name} ${g.unit_number || ''}</td>
+                <td data-label="Share"><a href="${buildWaLink(g.visitor_phone || '', gMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Pass</a></td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // 11. Co-Owner P&L
+      document.getElementById('pnlListContainer').innerHTML = !state.pnl.length
+        ? `<div class="empty-state"><strong>No properties available for P&amp;L calculation.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Property</th><th>Collected Rent</th><th>Maintenance</th><th>Net Cashflow</th><th>Co-Owner Split Payouts</th></tr></thead><tbody>
+            ${state.pnl.map(row => {
+              const gross = Number(row.gross_collected_rent || 0);
+              const exp = Number(row.maintenance_expense || 0);
+              const net = gross - exp;
+              const owners = Array.isArray(row.co_owners) ? row.co_owners : [];
+              return `<tr>
+                <td data-label="Property"><strong>${row.property_name}</strong><br/><span style="font-size:0.75rem;color:var(--text-muted);">${row.property_code}</span></td>
+                <td data-label="Collected"><strong style="color:var(--success-text);">₹${gross.toFixed(2)}</strong></td>
+                <td data-label="Expense"><span style="color:var(--danger-text);">-₹${exp.toFixed(2)}</span></td>
+                <td data-label="Net Yield"><strong>₹${net.toFixed(2)}</strong></td>
+                <td data-label="Payouts">
+                  ${owners.length ? owners.map(o => {
+                    const shareAmt = ((net * Number(o.ownership_pct)) / 100).toFixed(2);
+                    const waPayout = `Payout Statement (${row.property_name}): Share ${o.ownership_pct}% of Net Cashflow ₹${net.toFixed(2)} = ₹${shareAmt} (${o.upi_vpa || o.bank_account_masked || 'Bank'}). - HapiTanent`;
+                    return `<div style="margin-bottom:4px;"><strong>${o.owner_name}</strong> (${o.ownership_pct}%): <strong>₹${shareAmt}</strong> <a href="${buildWaLink(o.owner_phone, waPayout)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" style="padding:2px 6px;min-height:24px;">WA</a></div>`;
+                  }).join('') : '<span style="font-size:0.76rem;color:var(--text-muted);">Configure co-owner splits in Co-Owner Splits</span>'}
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody></table></div>`;
+
+      // Audit Logs
+      document.getElementById('auditListContainer').innerHTML = !state.audits.length
+        ? `<div class="empty-state"><strong>No audit log events recorded yet.</strong></div>`
+        : `<div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Module / Entity</th><th>Action</th><th>Payload Summary</th></tr></thead><tbody>
+            ${state.audits.map(a => `<tr>
+              <td data-label="Time">${new Date(a.created_at).toLocaleString('en-IN')}</td>
+              <td data-label="Entity"><strong>${a.entity_name}</strong></td>
+              <td data-label="Action"><span class="badge badge-vacant">${a.action_type}</span></td>
+              <td data-label="Details" style="font-size:0.75rem;color:var(--text-muted);">${JSON.stringify(a.new_values || {}).slice(0, 110)}</td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+    }
+
+    // Contextual Print & Share Modals
+    function openPrintModal(heading, htmlContent, shareTitle, shareTextMsg, waPhone) {
+      document.getElementById('modalHeading').textContent = heading;
+      document.getElementById('voucherPrintArea').innerHTML = htmlContent;
+      const waHref = buildWaLink(waPhone, shareTextMsg);
+      document.getElementById('modalWaBtn').href = waHref;
+      currentSharePayload = { title: shareTitle, text: shareTextMsg, waUrl: waHref };
+      document.getElementById('printModal').classList.add('open');
+    }
+    function closePrintModal() { document.getElementById('printModal').classList.remove('open'); }
+    document.getElementById('nativeShareBtn').addEventListener('click', () => shareText(currentSharePayload.title, currentSharePayload.text));
+
+    async function shareText(title, text) {
+      if (navigator.share) {
+        try { await navigator.share({ title, text }); return; } catch (err) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        showAlert('Copied formatted message to clipboard for sharing!');
+      }
+    }
+
+    function openPolicePacket(tenancyId) {
+      const t = state.tenancies.find(x => x.tenancy_id === tenancyId);
+      if (!t) return;
+      const occ0 = t.occupants[0] || {};
+      const html = `
+        <h2 style="margin-bottom:4px;">Tenant Police Verification &amp; DPDP Consent Intimation Packet</h2>
+        <p style="font-size:0.84rem;color:#475569;margin-bottom:12px;">Property: <strong>${t.property_name}</strong> | Unit: <strong>${t.unit_number}${t.bed_label ? ' (' + t.bed_label + ')' : ''}</strong></p>
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+          <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #cbd5e1;padding:8px;">Occupant Name</th><th style="border:1px solid #cbd5e1;padding:8px;">Phone</th><th style="border:1px solid #cbd5e1;padding:8px;">Masked ID / PAN</th><th style="border:1px solid #cbd5e1;padding:8px;">Police Status &amp; Purge Date</th></tr></thead>
+          <tbody>${t.occupants.map(o => `<tr><td style="border:1px solid #cbd5e1;padding:8px;">${o.full_name}</td><td style="border:1px solid #cbd5e1;padding:8px;">${o.phone}</td><td style="border:1px solid #cbd5e1;padding:8px;">${o.aadhaar_masked || 'N/A'} / ${o.pan_masked || 'N/A'}</td><td style="border:1px solid #cbd5e1;padding:8px;">${o.police_verification_status} (Purge: ${o.scheduled_kyc_purge_date ? o.scheduled_kyc_purge_date.slice(0,10) : 'N/A'})</td></tr>`).join('')}</tbody>
+        </table>
+        <p style="margin-top:16px;font-size:0.75rem;color:#64748b;text-align:center;">Designed and Developed by U3S Business Developer (www.u3swebdev.in) | 7992616555</p>
+      `;
+      openPrintModal('Police Verification Packet', html, 'Police Verification Packet', `Police Intimation Packet for ${occ0.full_name || 'Tenant'} at ${t.property_name}.`, occ0.phone || '');
+    }
+
+    function openHandoverPrint() {
+      const unitId = document.getElementById('asset_unit_id').value;
+      const unitAssets = state.assets.filter(a => a.unit_id === unitId);
+      const rows = unitAssets.length ? unitAssets : state.assets;
+      if (!rows.length) return showAlert('Add at least one handover item first.', true);
+      const propName = rows[0].property_name;
+      const unitLabel = `${rows[0].unit_number}${rows[0].bed_label ? ' (' + rows[0].bed_label + ')' : ''}`;
+      const plain = `Move-In Handover Checklist — ${propName} (${unitLabel}): ` + rows.map(r => `${r.quantity}x ${r.item_name}`).join(', ');
+      const html = `
+        <h2 style="margin-bottom:4px;">Move-In / Move-Out Key &amp; Asset Handover Checklist</h2>
+        <p style="font-size:0.85rem;color:#475569;margin-bottom:12px;">Property: <strong>${propName}</strong> | Unit/Bed: <strong>${unitLabel}</strong></p>
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+          <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #cbd5e1;padding:8px;">Category</th><th style="border:1px solid #cbd5e1;padding:8px;">Item</th><th style="border:1px solid #cbd5e1;padding:8px;">Serial/Bay</th><th style="border:1px solid #cbd5e1;padding:8px;">Qty</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td style="border:1px solid #cbd5e1;padding:8px;">${r.asset_category_label || r.asset_category}</td><td style="border:1px solid #cbd5e1;padding:8px;">${r.item_name}</td><td style="border:1px solid #cbd5e1;padding:8px;">${r.serial_or_bay_no || '-'}</td><td style="border:1px solid #cbd5e1;padding:8px;">${r.quantity}</td></tr>`).join('')}</tbody>
+        </table>
+        <p style="margin-top:18px;font-size:0.75rem;color:#64748b;text-align:center;">Designed and Developed by U3S Business Developer (www.u3swebdev.in) | 7992616555</p>
+      `;
+      openPrintModal('Handover Checklist', html, `${propName} Handover`, plain, '');
+    }
+
+    function shareHandoverWhatsApp() {
+      const unitId = document.getElementById('asset_unit_id').value;
+      const unitAssets = state.assets.filter(a => a.unit_id === unitId);
+      const rows = unitAssets.length ? unitAssets : state.assets;
+      if (!rows.length) return showAlert('Add at least one handover item first.', true);
+      const plain = `Move-In Handover Checklist — ${rows[0].property_name} (${rows[0].unit_number}): ` + rows.map(r => `${r.quantity}x ${r.item_name}`).join(', ');
+      window.open(buildWaLink('', plain), '_blank');
+    }
+
+    function openInvoicePrint(invoiceId) {
+      const inv = state.invoices.find(i => i.invoice_id === invoiceId);
+      if (!inv) return;
+      const title = inv.status === 'PAID' ? 'RENT RECEIPT (SECTION 10(13A) HRA) & TAX INVOICE' : 'MONTHLY RENT & ARREARS ADJUSTMENT INVOICE';
+      const shareMsg = `${title} | ${inv.invoice_number} | ${inv.property_name} (${inv.unit_number}) | Net Payable: ₹${Number(inv.net_payable).toFixed(2)} | Paid: ₹${Number(inv.amount_paid).toFixed(2)}`;
+      const html = `
+        <h2 style="font-size:1.05rem;margin-bottom:4px;">${title}</h2>
+        <p style="font-size:0.82rem;color:#475569;margin-bottom:12px;">Invoice: <strong>${inv.invoice_number}</strong> | Period: ${inv.billing_period_start.slice(0,10)} to ${inv.billing_period_end.slice(0,10)}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.84rem;margin-bottom:12px;">
+          <div><strong>Landlord:</strong> ${inv.primary_owner_name || 'Owner'}<br/>PAN (HRA): <strong>${inv.primary_owner_pan || 'On File'}</strong><br/>Property: ${inv.property_name}</div>
+          <div><strong>Tenant:</strong> ${inv.primary_tenant_name || 'Tenant'}<br/>Unit: <strong>${inv.unit_number}${inv.bed_label ? ' (' + inv.bed_label + ')' : ''}</strong><br/>Status: <strong>${inv.status}</strong></div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+          <tbody>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">Current Month Base Rent</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">₹${Number(inv.base_rent).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">Electricity / Utility Sub-Meter</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">₹${Number(inv.utility_charges).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">CAM / DG Backup Charges</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">₹${Number(inv.cam_dg_charges).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">Previous Unpaid / Partial Arrears Brought Forward</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">+₹${Number(inv.arrears_brought_forward || 0).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">GST (18%)</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">₹${Number(inv.gst_amount).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">Less: Advance / Repair Wallet Credit Applied</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">-₹${Number(inv.advance_credit_applied || 0).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">Less: Section 393 TDS (${inv.tds_rate_pct}%)</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">-₹${Number(inv.tds_deducted).toFixed(2)}</td></tr>
+            <tr style="background:#f1f5f9;font-weight:700;"><td style="border:1px solid #cbd5e1;padding:8px;">Net Payable Amount</td><td style="border:1px solid #cbd5e1;padding:8px;text-align:right;">₹${Number(inv.net_payable).toFixed(2)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:7px;">Total Amount Paid</td><td style="border:1px solid #cbd5e1;padding:7px;text-align:right;">₹${Number(inv.amount_paid).toFixed(2)}</td></tr>
+          </tbody>
+        </table>
+        ${inv.adjustment_notes ? `<p style="margin-top:8px;font-size:0.78rem;color:#334155;"><strong>Ledger Adjustment Log:</strong> ${inv.adjustment_notes}</p>` : ''}
+        <p style="margin-top:16px;font-size:0.75rem;color:#64748b;text-align:center;">Designed and Developed by U3S Business Developer (www.u3swebdev.in) | Call or WhatsApp: 7992616555</p>
+      `;
+      openPrintModal(inv.invoice_number, html, inv.invoice_number, shareMsg, inv.payer_phone || inv.primary_tenant_phone);
+    }
+
+    function openPnlPrint() {
+      if (!state.pnl.length) return showAlert('No P&L records to print.', true);
+      const html = `
+        <h2 style="margin-bottom:8px;">Portfolio P&amp;L &amp; Co-Owner Payout Statement</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+          <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #cbd5e1;padding:8px;">Property</th><th style="border:1px solid #cbd5e1;padding:8px;">Collected</th><th style="border:1px solid #cbd5e1;padding:8px;">Expense</th><th style="border:1px solid #cbd5e1;padding:8px;">Net Cashflow</th></tr></thead>
+          <tbody>${state.pnl.map(r => `<tr><td style="border:1px solid #cbd5e1;padding:8px;">${r.property_name}</td><td style="border:1px solid #cbd5e1;padding:8px;">₹${Number(r.gross_collected_rent).toFixed(2)}</td><td style="border:1px solid #cbd5e1;padding:8px;">₹${Number(r.maintenance_expense).toFixed(2)}</td><td style="border:1px solid #cbd5e1;padding:8px;"><strong>₹${(Number(r.gross_collected_rent) - Number(r.maintenance_expense)).toFixed(2)}</strong></td></tr>`).join('')}</tbody>
+        </table>
+        <p style="margin-top:18px;font-size:0.75rem;color:#64748b;text-align:center;">Designed and Developed by U3S Business Developer (www.u3swebdev.in) | 7992616555</p>
+      `;
+      openPrintModal('Co-Owner P&L Statement', html, 'Portfolio P&L Statement', 'Portfolio P&L Statement generated via HapiTanent.', '');
+    }
+
+    // Form Submissions
+    document.getElementById('propertyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/properties', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          property_code: document.getElementById('property_code').value,
+          property_type_code: document.getElementById('property_type_code').value,
+          property_name: document.getElementById('property_name').value,
+          address_line1: document.getElementById('address_line1').value,
+          city: document.getElementById('city').value,
+          state: document.getElementById('state').value,
+          pincode: document.getElementById('pincode').value,
+          carpet_area_sqft: document.getElementById('carpet_area_sqft').value,
+          has_manager: hasManagerChk.checked,
+          manager_mode: managerModeSel.value,
+          manager_user_id: document.getElementById('manager_user_id').value,
+          new_manager_name: document.getElementById('new_manager_name').value,
+          new_manager_phone: document.getElementById('new_manager_phone').value,
+          manager_permissions: {
+            can_verify_kyc: document.getElementById('perm_kyc').checked,
+            can_assign_vendors: document.getElementById('perm_vendors').checked,
+            can_log_cash: document.getElementById('perm_cash').checked
+          }
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); managerDrawer.classList.remove('active');
+      showAlert('Property saved.'); await refreshAll();
+    });
+
+    document.getElementById('unitBulkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/module-a/units/bulk', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          property_id: document.getElementById('unit_property_id').value,
+          floor_label: document.getElementById('floor_label').value,
+          unit_type_code: document.getElementById('unit_type_code').value,
+          unit_prefix: document.getElementById('unit_prefix').value,
+          start_number: document.getElementById('start_number').value,
+          count: document.getElementById('count').value,
+          beds_per_unit: document.getElementById('beds_per_unit').value,
+          monthly_base_rent: document.getElementById('monthly_base_rent').value,
+          security_deposit_amount: document.getElementById('security_deposit_amount').value,
+          maintenance_cam_amount: document.getElementById('maintenance_cam_amount').value,
+          is_listed_public: document.getElementById('is_listed_public').checked
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      showAlert(`Generated ${res.count} unit(s)/bed(s).`); await refreshAll();
+    });
+
+    document.getElementById('assetForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const items = [...document.querySelectorAll('.asset-item-row')].map(row => ({
+        asset_category: row.querySelector('.as-cat').value,
+        quantity: row.querySelector('.as-qty').value,
+        item_name: row.querySelector('.as-name').value,
+        serial_or_bay_no: row.querySelector('.as-serial').value,
+        condition_notes: row.querySelector('.as-notes').value
+      }));
+      const res = await fetch('/api/module-a/assets/bulk', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ unit_id: document.getElementById('asset_unit_id').value, items })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      document.getElementById('assetRepeaterRows').innerHTML = ''; addAssetRepeaterRow();
+      showAlert(`Saved ${res.count} handover item(s).`); await refreshAll();
+    });
+
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-fghi/leads', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          property_id: document.getElementById('lead_property_id').value,
+          unit_id: document.getElementById('lead_unit_id').value,
+          prospect_name: document.getElementById('lead_name').value,
+          prospect_phone: document.getElementById('lead_phone').value,
+          tenant_profile: document.getElementById('lead_profile').value,
+          food_pref: document.getElementById('lead_food').value,
+          budget_max: document.getElementById('lead_budget').value,
+          showing_slot: document.getElementById('lead_slot').value,
+          notes: document.getElementById('lead_notes').value
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); showAlert('Prospect lead & showing saved.'); await refreshAll();
+    });
+
+    document.getElementById('coOwnerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const splits = [...document.querySelectorAll('#coOwnerRows .repeater-card')].map(row => ({
+        full_name: row.querySelector('.co-name').value,
+        phone: row.querySelector('.co-phone').value,
+        owner_type_code: row.querySelector('.co-type').value,
+        ownership_pct: row.querySelector('.co-pct').value,
+        pan: row.querySelector('.co-pan').value,
+        upi_vpa: row.querySelector('.co-upi').value,
+        bank_account: row.querySelector('.co-acct').value,
+        ifsc_code: row.querySelector('.co-ifsc').value
+      }));
+      const res = await fetch('/api/module-a/co-owners/save-splits', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ property_id: document.getElementById('co_property_id').value, splits })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      showAlert('Co-owner splits saved.'); await refreshAll();
+    });
+
+    document.getElementById('tenancyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const occupants = [...document.querySelectorAll('.occupant-row')].map(row => ({
+        full_name: row.querySelector('.occ-name').value,
+        phone: row.querySelector('.occ-phone').value,
+        rent_share_pct: row.querySelector('.occ-share').value,
+        id_last4: row.querySelector('.occ-id4').value,
+        pan: row.querySelector('.occ-pan').value,
+        police_verification_status: row.querySelector('.occ-police').value,
+        payer_name: row.querySelector('.occ-payer').value,
+        payer_phone: row.querySelector('.occ-payer-phone').value,
+        dpdp_consent_given: row.querySelector('.occ-dpdp').checked
+      }));
+      const res = await fetch('/api/modules-cde/tenancies', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          unit_id: document.getElementById('ten_unit_id').value,
+          lease_type_code: document.getElementById('lease_type_code').value,
+          tenant_type_code: document.getElementById('tenant_type_code').value,
+          start_date: document.getElementById('ten_start_date').value,
+          end_date: document.getElementById('ten_end_date').value,
+          lock_in_months: document.getElementById('lock_in_months').value,
+          notice_period_days: document.getElementById('notice_period_days').value,
+          tds_rate_pct: document.getElementById('tds_rate_pct').value,
+          ruid_number: document.getElementById('ruid_number').value,
+          gst_applicable: document.getElementById('gst_applicable').checked,
+          rcm_applicable: document.getElementById('rcm_applicable').checked,
+          occupants
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); document.getElementById('occupantRows').innerHTML = ''; addOccupantRow({ share: '100' });
+      showAlert('Tenancy & DPDP Masked KYC activated.'); await refreshAll();
+    });
+
+    document.getElementById('meterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-cde/meter-readings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          unit_id: document.getElementById('meter_unit_id').value,
+          meter_type: document.getElementById('meter_type').value,
+          billing_month: document.getElementById('billing_month').value,
+          previous_reading: document.getElementById('previous_reading').value,
+          current_reading: document.getElementById('current_reading').value,
+          rate_per_unit: document.getElementById('rate_per_unit').value,
+          photo_proof_ref: inMemoryMeterRef
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); inMemoryMeterRef = ''; document.getElementById('meterPhotoPreviewWrap').style.display = 'none';
+      showAlert('Meter reading saved.'); await refreshAll();
+    });
+
+    document.getElementById('invoiceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-cde/invoices', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenancy_id: document.getElementById('inv_tenancy_id').value,
+          billing_period_start: document.getElementById('inv_period_start').value,
+          billing_period_end: document.getElementById('inv_period_end').value,
+          due_date: document.getElementById('inv_due_date').value,
+          base_rent: document.getElementById('inv_base_rent').value,
+          utility_charges: document.getElementById('inv_utility').value,
+          cam_dg_charges: document.getElementById('inv_cam').value,
+          late_fee: document.getElementById('inv_late_fee').value,
+          repair_reimbursement_credit: document.getElementById('inv_repair_credit').value,
+          auto_carry_forward: document.getElementById('auto_carry_forward').checked
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      showAlert(`Invoice ${res.data.invoice_number} generated with auto-adjustments.`); await refreshAll();
+    });
+
+    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-cde/payments', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          invoice_id: document.getElementById('pay_invoice_id').value,
+          payment_mode_code: document.getElementById('pay_mode_code').value,
+          collected_by_role: document.getElementById('pay_collected_by').value,
+          amount: document.getElementById('pay_amount').value,
+          utr_or_ref_no: document.getElementById('pay_utr').value
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); showAlert('Payment & balance updated.'); await refreshAll();
+    });
+
+    document.getElementById('ticketForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-fghi/tickets', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          property_id: document.getElementById('tkt_property_id').value,
+          unit_id: document.getElementById('tkt_unit_id').value,
+          category_code: document.getElementById('tkt_category').value,
+          urgency: document.getElementById('tkt_urgency').value,
+          description: document.getElementById('tkt_desc').value,
+          vendor_name: document.getElementById('tkt_vendor_name').value,
+          vendor_phone: document.getElementById('tkt_vendor_phone').value,
+          actual_cost: document.getElementById('tkt_cost').value,
+          paid_by_tenant: document.getElementById('tkt_paid_by_tenant').checked
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset();
+      showAlert(res.credited_to_wallet ? 'Ticket saved & repair amount credited to tenant wallet!' : 'Maintenance ticket saved.');
+      await refreshAll();
+    });
+
+    document.getElementById('noticeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-fghi/notices', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          property_id: document.getElementById('not_property_id').value,
+          unit_id: document.getElementById('not_unit_id').value,
+          notice_type_code: document.getElementById('not_type').value,
+          scheduled_at: document.getElementById('not_scheduled').value,
+          title: document.getElementById('not_title').value,
+          message_body: document.getElementById('not_body').value
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); showAlert('Notice logged.'); await refreshAll();
+    });
+
+    document.getElementById('gateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/modules-fghi/gate-logs', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          property_id: document.getElementById('gate_property_id').value,
+          unit_id: document.getElementById('gate_unit_id').value,
+          pass_type: document.getElementById('gate_pass_type').value,
+          valid_until: document.getElementById('gate_valid').value,
+          visitor_name: document.getElementById('gate_name').value,
+          visitor_phone: document.getElementById('gate_phone').value
+        })
+      }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      e.target.reset(); showAlert('Gate pass issued.'); await refreshAll();
+    });
+
+    async function renewTenancy(tenancyId) {
+      const res = await fetch(`/api/modules-fghi/tenancies/${tenancyId}/renew`, { method: 'POST' }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      showAlert(`Lease renewed for 11 months with ${res.escalation_pct}% escalation (New Rent: ₹${res.newRent}).`);
+      await refreshAll();
+    }
+
+    async function waiveLateFee(invoiceId) {
+      const res = await fetch(`/api/modules-fghi/invoices/${invoiceId}/waive-late-fee`, { method: 'POST' }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      showAlert('Late fee waived & invoice recalculated.'); await refreshAll();
+    }
+
+    async function approveManagerCash(paymentId) {
+      const res = await fetch(`/api/modules-cde/payments/${paymentId}/approve-cash`, { method: 'POST' }).then(r => r.json());
+      if (!res.success) return showAlert(res.message, true);
+      showAlert('Manager cash collection approved.'); await refreshAll();
+    }
+
+    async function resolveTicket(ticketId) {
+      await fetch(`/api/modules-fghi/tickets/${ticketId}/status`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'RESOLVED' })
+      });
+      showAlert('Ticket marked resolved.'); await refreshAll();
+    }
+
+    async function softDelete(endpoint) {
+      await fetch(endpoint, { method: 'DELETE' });
+      showAlert('Record archived.'); await refreshAll();
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
